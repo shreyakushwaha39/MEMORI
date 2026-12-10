@@ -1,22 +1,42 @@
-function PhotoCard({ photo, onOpen, onToggleFavorite }) {
+function PhotoCard({
+  photo,
+  onOpen,
+  onToggleFavorite,
+  selected,
+  onSelect
+}) {
   return (
-    <article className="photo-card">
+    <article className={`photo-card ${selected ? "photo-selected" : ""}`}>
 
-      <button
-        className="photo-image-button"
-        onClick={() => onOpen(photo)}
-        aria-label={`View ${photo.title}`}
-      >
-        <img
-          src={photo.image}
-          alt={photo.title}
-          loading="lazy"
-        />
+      <div className="photo-image-wrapper">
 
-        <span className="photo-category">
-          {photo.category}
-        </span>
-      </button>
+        <button
+          className="photo-image-button"
+          onClick={() => onOpen(photo)}
+          aria-label={`View ${photo.title}`}
+        >
+          <img
+            src={photo.image}
+            alt={photo.title}
+            loading="lazy"
+          />
+
+          <span className="photo-category">
+            {photo.category}
+          </span>
+        </button>
+
+        <label className={`photo-select ${selected ? "checked" : ""}`}>
+          <input
+            type="checkbox"
+            checked={selected}
+            onChange={() => onSelect(photo.id)}
+            aria-label={`Select ${photo.title}`}
+          />
+          <span></span>
+        </label>
+
+      </div>
 
       <div className="photo-card-info">
 
@@ -29,7 +49,6 @@ function PhotoCard({ photo, onOpen, onToggleFavorite }) {
           className={`favorite-button ${photo.favorite ? "is-favorite" : ""}`}
           onClick={() => onToggleFavorite(photo.id)}
           aria-label={photo.favorite ? "Remove favorite" : "Add favorite"}
-          title={photo.favorite ? "Remove favorite" : "Add favorite"}
         >
           {photo.favorite ? "♥" : "♡"}
         </button>

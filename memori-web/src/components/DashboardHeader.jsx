@@ -2,17 +2,23 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
-function DashboardHeader({ theme, toggleTheme, search, setSearch, onMenuClick }) {
+function DashboardHeader({
+  theme,
+  toggleTheme,
+  search,
+  setSearch,
+  onMenuClick
+}) {
   const location = useLocation();
+  const [showProfile, setShowProfile] = useState(false);
 
   const pageTitles = {
     "/dashboard": ["Your memories", "A little home for every moment."],
     "/gallery": ["All Photos", "Every captured moment, together."],
     "/favorites": ["Your Favorites", "The moments closest to your heart."],
-    "/recent": ["Recently Added", "Your newest memories."]
+    "/recent": ["Recently Added", "Your newest memories."],
+    "/trash": ["Recently Deleted", "Manage your deleted memories."]
   };
-
-  const [showProfile, setShowProfile] = useState(false);
 
   const [title, subtitle] =
     pageTitles[location.pathname] || pageTitles["/dashboard"];
@@ -44,8 +50,6 @@ function DashboardHeader({ theme, toggleTheme, search, setSearch, onMenuClick })
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
-
-          <kbd>⌕</kbd>
         </div>
 
         <ThemeToggle
@@ -54,6 +58,7 @@ function DashboardHeader({ theme, toggleTheme, search, setSearch, onMenuClick })
         />
 
         <div className="profile-wrapper">
+
           <button
             className="profile-button"
             onClick={() => setShowProfile(!showProfile)}
@@ -65,11 +70,13 @@ function DashboardHeader({ theme, toggleTheme, search, setSearch, onMenuClick })
             <div className="profile-dropdown">
               <strong>MEMORI User</strong>
               <span>Demo account</span>
+
               <button onClick={() => setShowProfile(false)}>
                 Close
               </button>
             </div>
           )}
+
         </div>
 
       </div>

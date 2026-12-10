@@ -48,40 +48,35 @@ function App() {
       <Route
         path="/dashboard"
         element={
-          <Dashboard
-            theme={theme}
-            toggleTheme={toggleTheme}
-          />
+          <Dashboard theme={theme} toggleTheme={toggleTheme} />
         }
       />
 
       <Route
         path="/gallery"
         element={
-          <Dashboard
-            theme={theme}
-            toggleTheme={toggleTheme}
-          />
+          <Dashboard theme={theme} toggleTheme={toggleTheme} />
         }
       />
 
       <Route
         path="/favorites"
         element={
-          <Dashboard
-            theme={theme}
-            toggleTheme={toggleTheme}
-          />
+          <Dashboard theme={theme} toggleTheme={toggleTheme} />
         }
       />
 
       <Route
         path="/recent"
         element={
-          <Dashboard
-            theme={theme}
-            toggleTheme={toggleTheme}
-          />
+          <Dashboard theme={theme} toggleTheme={toggleTheme} />
+        }
+      />
+
+      <Route
+        path="/trash"
+        element={
+          <Dashboard theme={theme} toggleTheme={toggleTheme} />
         }
       />
 

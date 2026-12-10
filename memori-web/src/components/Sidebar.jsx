@@ -5,7 +5,8 @@ function Sidebar({ onClose }) {
     { name: "Overview", icon: "⌂", path: "/dashboard" },
     { name: "All Photos", icon: "▦", path: "/gallery" },
     { name: "Favorites", icon: "♡", path: "/favorites" },
-    { name: "Recently Added", icon: "◷", path: "/recent" }
+    { name: "Recently Added", icon: "◷", path: "/recent" },
+    { name: "Recently Deleted", icon: "⌫", path: "/trash" }
   ];
 
   const closeSidebar = () => {
@@ -15,7 +16,11 @@ function Sidebar({ onClose }) {
   return (
     <aside className="sidebar">
 
-      <Link to="/dashboard" className="sidebar-brand" onClick={closeSidebar}>
+      <Link
+        to="/dashboard"
+        className="sidebar-brand"
+        onClick={closeSidebar}
+      >
         <span className="brand-icon">m</span>
         <span>memori</span>
       </Link>
@@ -57,6 +62,7 @@ function Sidebar({ onClose }) {
       </div>
 
       <div className="sidebar-bottom">
+
         <div className="storage-card">
           <div className="storage-heading">
             <span>Storage</span>
@@ -70,10 +76,15 @@ function Sidebar({ onClose }) {
           <p>Sample gallery · Not real storage</p>
         </div>
 
-        <Link to="/" className="sidebar-link logout-link" onClick={closeSidebar}>
+        <Link
+          to="/"
+          className="sidebar-link logout-link"
+          onClick={closeSidebar}
+        >
           <span className="sidebar-icon">↗</span>
           <span>Back to home</span>
         </Link>
+
       </div>
 
     </aside>

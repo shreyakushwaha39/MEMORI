@@ -4,7 +4,8 @@ import { useLocation } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import DashboardHeader from "../components/DashboardHeader";
 import Gallery from "./Gallery";
-import photos from "../data/photos";
+import RecentlyDeleted from "./RecentlyDeleted";
+import photosData from "../data/photos";
 
 function Dashboard({ theme, toggleTheme }) {
   const [search, setSearch] = useState("");
@@ -13,13 +14,25 @@ function Dashboard({ theme, toggleTheme }) {
   const location = useLocation();
 
   const isOverview = location.pathname === "/dashboard";
+  const isTrash = location.pathname === "/trash";
 
-  const favoriteCount = photos.filter(
+  const [photos, setPhotos] = useState(() => {
+    const saved = localStorage.getItem("memori-demo-photos");
+    return saved ? JSON.parse(saved) : photosData;
+  });
+
+  const activePhotos = photos.filter((photo) => !photo.deleted);
+
+  const favoriteCount = activePhotos.filter(
     (photo) => photo.favorite
   ).length;
 
-  const recentCount = photos.filter(
+  const recentCount = activePhotos.filter(
     (photo) => photo.added
+  ).length;
+
+  const deletedCount = photos.filter(
+    (photo) => photo.deleted
   ).length;
 
   return (
@@ -54,6 +67,7 @@ function Dashboard({ theme, toggleTheme }) {
               <section className="welcome-banner">
 
                 <div className="welcome-text">
+
                   <span className="welcome-label">
                     YOUR PERSONAL MEMORY SPACE
                   </span>
@@ -68,6 +82,7 @@ function Dashboard({ theme, toggleTheme }) {
                     Explore your collection and revisit
                     the little things that make life special.
                   </p>
+
                 </div>
 
                 <div className="welcome-decoration">
@@ -83,7 +98,7 @@ function Dashboard({ theme, toggleTheme }) {
                 <div className="stat-card">
                   <div className="stat-icon lavender">▦</div>
                   <p>Total memories</p>
-                  <h3>{photos.length}</h3>
+                  <h3>{activePhotos.length}</h3>
                   <span>Sample photographs</span>
                 </div>
 
@@ -112,11 +127,17 @@ function Dashboard({ theme, toggleTheme }) {
             </>
           )}
 
-          <Gallery search={search} />
+          {isTrash ? (
+            <RecentlyDeleted />
+          ) : (
+            <Gallery search={search} />
+          )}
 
           <footer className="dashboard-footer">
             <span>MEMORI © 2026</span>
-            <span>Made for the moments that matter. ♡</span>
+            <span>
+              {deletedCount} photos in Recently Deleted
+            </span>
           </footer>
 
         </div>
