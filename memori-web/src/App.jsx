@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import {
-  Routes,
-  Route
-} from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -45,6 +43,46 @@ function App() {
       <Route
         path="/signup"
         element={<Signup />}
+      />
+
+      <Route
+        path="/dashboard"
+        element={
+          <Dashboard
+            theme={theme}
+            toggleTheme={toggleTheme}
+          />
+        }
+      />
+
+      <Route
+        path="/gallery"
+        element={
+          <Dashboard
+            theme={theme}
+            toggleTheme={toggleTheme}
+          />
+        }
+      />
+
+      <Route
+        path="/favorites"
+        element={
+          <Dashboard
+            theme={theme}
+            toggleTheme={toggleTheme}
+          />
+        }
+      />
+
+      <Route
+        path="/recent"
+        element={
+          <Dashboard
+            theme={theme}
+            toggleTheme={toggleTheme}
+          />
+        }
       />
 
     </Routes>
