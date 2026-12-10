@@ -7,6 +7,11 @@ import Gallery from "./Gallery";
 import RecentlyDeleted from "./RecentlyDeleted";
 import photosData from "../data/photos";
 
+import AICollections from "./AICollections";
+import People from "./People";
+import AISearch from "./AISearch";
+import SmartOrganization from "./SmartOrganization";
+
 function Dashboard({ theme, toggleTheme }) {
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -15,6 +20,11 @@ function Dashboard({ theme, toggleTheme }) {
 
   const isOverview = location.pathname === "/dashboard";
   const isTrash = location.pathname === "/trash";
+
+  const isAICollections = location.pathname === "/ai-collections";
+  const isPeople = location.pathname === "/people";
+  const isAISearch = location.pathname === "/ai-search";
+  const isSmartOrganization = location.pathname === "/smart-organization";
 
   const [photos, setPhotos] = useState(() => {
     const saved = localStorage.getItem("memori-demo-photos");
@@ -129,9 +139,17 @@ function Dashboard({ theme, toggleTheme }) {
 
           {isTrash ? (
             <RecentlyDeleted />
+          ) : isAICollections ? (
+            <AICollections />
+          ) : isPeople ? (
+            <People />
+          ) : isAISearch ? (
+            <AISearch />
+          ) : isSmartOrganization ? (
+            <SmartOrganization />
           ) : (
             <Gallery search={search} />
-          )}
+        )}
 
           <footer className="dashboard-footer">
             <span>MEMORI © 2026</span>

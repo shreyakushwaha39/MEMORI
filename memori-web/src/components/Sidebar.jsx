@@ -2,12 +2,16 @@ import { NavLink, Link } from "react-router-dom";
 
 function Sidebar({ onClose }) {
   const navigation = [
-    { name: "Overview", icon: "⌂", path: "/dashboard" },
-    { name: "All Photos", icon: "▦", path: "/gallery" },
-    { name: "Favorites", icon: "♡", path: "/favorites" },
-    { name: "Recently Added", icon: "◷", path: "/recent" },
-    { name: "Recently Deleted", icon: "⌫", path: "/trash" }
-  ];
+  { name: "Overview", icon: "⌂", path: "/dashboard" },
+  { name: "All Photos", icon: "▦", path: "/gallery" },
+  { name: "Favorites", icon: "♡", path: "/favorites" },
+  { name: "Recently Added", icon: "◷", path: "/recent" },
+  { name: "Recently Deleted", icon: "⌫", path: "/trash" },
+  { name: "AI Collections", icon: "✧", path: "/ai-collections" },
+  { name: "People Memories", icon: "♧", path: "/people" },
+  { name: "AI Search", icon: "⌕", path: "/ai-search" },
+  { name: "Smart Organization", icon: "◇", path: "/smart-organization" }
+];
 
   const closeSidebar = () => {
     if (onClose) onClose();

@@ -17,7 +17,11 @@ function DashboardHeader({
     "/gallery": ["All Photos", "Every captured moment, together."],
     "/favorites": ["Your Favorites", "The moments closest to your heart."],
     "/recent": ["Recently Added", "Your newest memories."],
-    "/trash": ["Recently Deleted", "Manage your deleted memories."]
+    "/trash": ["Recently Deleted", "Manage your deleted memories."],
+    "/ai-collections": ["AI Collections","Your memories, automatically organized."],
+    "/people": ["People Memories","Discover the people in your memories."],
+    "/ai-search": ["AI Search","Find memories using natural language."],
+    "/smart-organization": ["Smart Organization","Insights to organize your photo library."]
   };
 
   const [title, subtitle] =

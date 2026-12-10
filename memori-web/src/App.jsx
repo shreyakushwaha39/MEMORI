@@ -6,6 +6,11 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 
+import AICollections from "./pages/AICollections";
+import People from "./pages/People";
+import AISearch from "./pages/AISearch";
+import SmartOrganization from "./pages/SmartOrganization";
+
 function App() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("memori-theme") || "light";
@@ -78,6 +83,26 @@ function App() {
         element={
           <Dashboard theme={theme} toggleTheme={toggleTheme} />
         }
+      />
+
+      <Route
+        path="/ai-collections"
+        element={<Dashboard theme={theme} toggleTheme={toggleTheme} />}
+      />
+
+      <Route
+        path="/people"
+        element={<Dashboard theme={theme} toggleTheme={toggleTheme} />}
+      />
+
+      <Route
+        path="/ai-search"
+        element={<Dashboard theme={theme} toggleTheme={toggleTheme} />}
+      />
+
+      <Route
+        path="/smart-organization"
+        element={<SmartOrganization />}
       />
 
     </Routes>
