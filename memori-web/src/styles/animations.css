@@ -1,0 +1,107 @@
+/* LIVING AURORA */
+
+.aurora {
+  position: absolute;
+
+  width: 550px;
+  height: 550px;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  opacity: 0.8;
+
+  pointer-events: none;
+
+  z-index: 0;
+
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+.aurora-one {
+  background: var(--aurora-one);
+
+  top: -230px;
+  left: -140px;
+}
+
+.aurora-two {
+  background: var(--aurora-two);
+
+  top: 180px;
+  right: -230px;
+
+  animation-delay: -5s;
+}
+
+.aurora-three {
+  background: var(--aurora-three);
+
+  bottom: -300px;
+  left: 30%;
+
+  animation-delay: -9s;
+}
+
+/* AURORA MOVEMENT */
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(45px, 30px) scale(1.12);
+  }
+
+  100% {
+    transform: translate(-25px, 55px) scale(0.95);
+  }
+}
+
+/* FLOATING MEMORY CARD */
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(-1deg);
+  }
+}
+
+/* PAGE INTRO */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content {
+  animation: fade-up 0.8s ease both;
+}
+
+.memory-card {
+  animation: float-card 6s ease-in-out infinite;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

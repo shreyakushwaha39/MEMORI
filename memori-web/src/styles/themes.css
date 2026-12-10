@@ -1,0 +1,53 @@
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+
+  --font-main: "Inter", "Segoe UI", sans-serif;
+}
+
+/* LIGHT THEME — LAVENDER DREAM */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbf8ff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+
+  --text: #292137;
+  --muted: #837a91;
+
+  --accent: #9878d5;
+  --accent-dark: #7855bd;
+
+  --border: rgba(140, 112, 180, 0.16);
+
+  --shadow: 0 20px 60px rgba(106, 75, 150, 0.12);
+
+  --aurora-one: rgba(203, 170, 255, 0.48);
+  --aurora-two: rgba(255, 190, 220, 0.48);
+  --aurora-three: rgba(183, 193, 255, 0.42);
+}
+
+/* DARK THEME — MIDNIGHT AMETHYST */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #100d1b;
+  --surface: rgba(34, 26, 49, 0.76);
+  --surface-solid: #21192f;
+
+  --text: #f6efff;
+  --muted: #aaa0bb;
+
+  --accent: #b69ae9;
+  --accent-dark: #9878d5;
+
+  --border: rgba(196, 166, 255, 0.15);
+
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  --aurora-one: rgba(119, 68, 183, 0.26);
+  --aurora-two: rgba(190, 73, 145, 0.18);
+  --aurora-three: rgba(76, 91, 184, 0.23);
+}
